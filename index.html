@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presença OBR - Fundamental I</title>
+  <style>
+    :root {
+      --azul: #0f3d68;
+      --azul2: #145c9e;
+      --verde: #198754;
+      --vermelho: #dc3545;
+      --cinza: #f4f6f8;
+      --borda: #d9e2ec;
+      --texto: #1f2933;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef6ff, #f9fbfd);
+      color: var(--texto);
+    }
+
+    header {
+      background: var(--azul);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: .92;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 24px auto;
+      padding: 0 14px 32px;
+    }
+
+    .painel {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15,61,104,.08);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .controles {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select, input[type="date"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    button:hover { transform: translateY(-1px); opacity: .94; }
+
+    .btn-azul { background: var(--azul2); color: white; }
+    .btn-verde { background: var(--verde); color: white; }
+    .btn-cinza { background: #64748b; color: white; }
+
+    .resumo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .cardResumo {
+      background: var(--cinza);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--borda);
+    }
+
+    .cardResumo strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 2px;
+    }
+
+    .topoLista {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topoLista h2 {
+      margin: 0;
+      color: var(--azul);
+      font-size: 21px;
+    }
+
+    .acoesRapidas {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      background: white;
+    }
+
+    th {
+      background: var(--azul);
+      color: white;
+      text-align: left;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    td {
+      border-bottom: 1px solid var(--borda);
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: #f8fbff; }
+
+    .numero { width: 60px; text-align: center; color: #475569; }
+    .status { width: 230px; }
+
+    .radios {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .opcao {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .opcao input { margin: 0; }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    .rodapeInfo {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .controles { grid-template-columns: 1fr; }
+      .resumo { grid-template-columns: 1fr; }
+      th:nth-child(1), td:nth-child(1) { display: none; }
+      .status { width: auto; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr {
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      td { border-bottom: none; }
+      td.nome::before { content: "Aluno: "; font-weight: bold; }
+      td.status::before { content: "Status: "; font-weight: bold; display: block; margin-bottom: 6px; }
+    }
+
+    @media print {
+      body { background: white; }
+      header, .controles, .acoesRapidas, .rodapeInfo, .no-print { display: none !important; }
+      main { margin: 0; padding: 0; max-width: 100%; }
+      .painel { box-shadow: none; border: none; padding: 0; }
+      textarea { border: none; }
+      button { display: none; }
+      th { background: #eee !important; color: #000 !important; }
+      .topoLista h2 { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⏱ Presença OBR - Ensino Fundamental I</h1>
+    <p>Selecione a sala, marque os presentes/ausentes e salve em PDF</p>
+  </header>
+
+  <main>
+    <section class="painel">
+      <div class="controles">
+        <div>
+          <label for="sala">🏫 Sala</label>
+          <select id="sala"></select>
+        </div>
+        <div>
+          <label for="data">📅 Data</label>
+          <input type="date" id="data" />
+        </div>
+        <button class="btn-azul" onclick="carregarSala()">🔎 Filtrar sala</button>
+        <button class="btn-verde" onclick="salvarPDF()">📄 Salvar PDF</button>
+      </div>
+
+      <div class="resumo">
+        <div class="cardResumo"><strong id="total">0</strong>Total</div>
+        <div class="cardResumo"><strong id="presentes">0</strong>Presentes</div>
+        <div class="cardResumo"><strong id="ausentes">0</strong>Ausentes</div>
+      </div>
+    </section>
+
+    <section class="painel" id="areaPDF">
+      <div class="topoLista">
+        <h2 id="tituloSala">Sala</h2>
+        <div class="acoesRapidas no-print">
+          <button class="btn-cinza" onclick="marcarTodos('presente')">✅ Marcar todos presentes</button>
+          <button class="btn-cinza" onclick="marcarTodos('ausente')">❌ Marcar todos ausentes</button>
+          <button class="btn-cinza" onclick="limparMarcacoes()">🧹 Limpar</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="numero">Nº</th>
+            <th>Nome do aluno</th>
+            <th class="status">Presença</th>
+          </tr>
+        </thead>
+        <tbody id="listaAlunos"></tbody>
+      </table>
+
+      <div style="margin-top: 16px;">
+        <label for="observacoes">📝 Observações</label>
+        <textarea id="observacoes" placeholder="Digite observações, se necessário..."></textarea>
+      </div>
+    </section>
+
+    <p class="rodapeInfo">Arquivo local: as marcações ficam salvas neste navegador até serem alteradas.</p>
+  </main>
+
+  <script>
+    const turmas = {
+      "1A EF": ["Guilherme Vianna Lopes", "Renato Alves Ferreira Neto Junior", "Juliana Akemi Mendonça Onoe", "Marcelo Batalha Borges", "Liz Mariah Stolemberger Alves", "Alice Rodrigues Santos Ferreira", "Bento Aguiar Chagas", "João Pedro Procópio Ribeiro", "Helena Ribeiro Melo", "Théo Dias Isidoro da Conceição", "Davi Oliveira Meireles", "Lucas Vital de Deus", "Isis Tavares de Barros", "Lara Caroline dos Santos Sais", "Murilo da Silva Almeida"],
+      "1B EF": ["Liz Landulfo de Oliveira", "Isabela Candeia Aguiar Guimarães", "Anna Clara Fanhani Costa", "Guilherme Silva Ribeiro", "Koraline Alice da Silva", "Lis Dias Isidoro da Conceição", "Lucca Lemes de Santana", "Noah da Silva Valerio", "Raphael de Lima Queiroz Amaral", "Yasmin Ferreira Souza", "Myrella Rodrigues de Freitas"],
+      "2A EF": ["Alice de Souza Cunha", "Benício Calheiros Tenório", "Benicio Ferreira e Gonçalves", "Davi Prado Fernandes", "Gustavo Henrique dos Santos Franco", "Heloisa Paulino Ferreira da Silva", "Isaque Rodrigues Leite de Sousa", "Kaiki Minamizawa", "Laura Bittencourt Furushima Baba", "Lis Jacunas Bueno", "Lorena Ferreira Silva", "Lucas Nunes Pasquale de Souza", "Mariana Angelina Tavares de Faria", "Mathias Baptista dos Santos", "Miguel Marcondes Ferrari de Oliveira", "Sara de Oliveira Hilário", "Théo Santana Siqueira", "Davi Santana de Alexandria"],
+      "2B EF": ["Alice Zanetoni Gonçalves", "Caetano Osti Moura", "Davi Souza Tavares de Melo", "Heloísa Campos Alves", "Isabella Aguiar Furquim Rufino", "Laura Sousa Dias", "Lorenzo de Araujo Leme Gomes", "Luísa de Oliveira Aranda"],
+      "3A EF": ["Alícia Batista Magalhães", "Antônio Rodrigues da Silva Netto", "Arthur Zanetoni Goncalves", "Bernardo Vidal Martins da Costa", "Davi de Oliveira Moura", "Estela Batista Magalhães", "Gabriel Azevedo de Sousa", "Hellena Beatriz de Castro Amancio", "Joaquim Hideo Onimato Cardoso Primo", "Leonardo Peixoto Barbosa Agostinho", "Luan Rodrigues Chaves de Jesus", "Maria Eduarda Morais Martins", "Maria Luiza de Paiva Messias", "Maria Rita Eleotero Cardoso", "Miguel Augusto Silva Rodrigues", "Miguel Felipe Soares", "Pedro Henrique Silva Santos", "Raul Sousa Sales", "Richard Cavalcanti Dentini", "Theo Eduardo de Souza André", "Gael Gustavo Stolemberger Alves"],
+      "3B EF": ["Ana Beatriz Luiz Mariano", "Caio Henrique Mota Medeiros", "Daniel de Lima Rodrigues Macedo", "Davi Emanuel de Souza Lima", "Eduardo Carvalho Tamayo Mafa", "Gabriel Henrique dos Santos Teixeira", "Guilherme Aguiar de Melo", "Helena Prado Martins", "Izabella Lopes Shintani Cabral", "Karoline Lopes Borges", "Leonardo Ventura Baia", "Lorenzo Espindola Marques Generoso", "Noah Barboza Correa", "Theo Saab Barbosa Ribeiro", "Valentina Freire Soares"],
+      "4A EF": ["Alice Aguiar Furquim Rufino", "Arthur Paiva da Silva", "Bárbara Sousa de Araujo", "Bruna Araujo Ildefonso", "Caio Berlotti Odashima", "Emanuelle Caroline Mesquita Santos", "Joaquim Affonso Martins", "Laura Harumi Mota Mitami", "Letícia Godoi Cardoso", "Lucas Moraes da Silva Lins", "Lucas Ribeiro de Oliveira Souza", "Lucas Siqueira Silva", "Maria Alice Dentini Nakamura", "Maria Eduarda da Silva Lima", "Maria Tereza Leal Igarashi", "Mateus Rodrigues Costa Real", "Miguel Avila Godoy", "Millena Ciciliato Aranda", "Theo Giacometti Souza", "Victor Otávio Souza Patricio", "Vinicius Ferreira Albado de Souza"],
+      "4B EF": ["Benjamin dos Santos Silvestre", "Enzo Samuel Silva Ribeiro", "Gustavo Quintino Pereira Rodrigues", "Heloísa Flor Silva e Silva", "Heloísa Miranda da Silva", "Lian Gulart Uwaide", "Lívia Franco Calazans do Nascimento", "Maria Eduarda Mauro", "Mariana de Souza Mutafi", "Miguel Oliveira Marques de Souza", "Pedro dos Santos Cornelio", "Rebecca Souza Nascimento", "Renan Pereira Kawamura"],
+      "5A EF": ["Alice Leme Cardoso", "Ana Julia Gonçalves Bifulgo", "Arthur Inacio Zanardi", "Bento José dos Santos Silva", "Brenda Yuka Ishikawa", "Camila Medeiros Silva", "Clarice Rodrigues Arias", "Elisa de Carvalho Rodrigues", "Francisco de Almeida Carvalho", "Gabriel Godinho Rocha", "Giovanna Monteiro Guimarães", "Guilherme Lima Guazzelli da Silva", "Guilherme Luan Souza Patricio", "Guilherme Assis Moreira", "João Lucas Gonçalves Cruz", "João Pedro Alves Ferreira Neto", "Laura Carvalho Tamayo Mafa", "Lorena Nicoly Florindo de Castro", "Luana Aguiar da Silva", "Maria Luiza Espindola Marques Generoso", "Mariana Rodrigues Silva", "Renan Henrique dos Santos", "Sarah Nayara de Oliveira Roberto", "Valentina Gomes Leite"],
+      "5B EF": ["Alexia Cristina de Moraes Nunes", "Bernardo da Rosa Fontanete", "Daniel Rodrigues Gonzales de Melo", "Eduardo Moro Dias", "Enzo Bittencourt Furushima Baba", "Gabriel Marcos Farias", "Gustavo Guimarães", "Heitor Souza Alves", "Heloisa Guedes Souza Paes", "Larissa Lima Moreira", "Laura Feitosa de Oliveira Rosa", "Lorenzo Daniel Leme Arci", "Lucas Gabriel Binder Leal", "Maitê Osti Moura", "Matheus Henrique Martins Alves", "Pedro Oliveira Reis dos Santos", "Sophia Vitoria de Almeida Santos"]
+    };
+
+    const salaSelect = document.getElementById('sala');
+    const listaAlunos = document.getElementById('listaAlunos');
+    const dataInput = document.getElementById('data');
+    const observacoes = document.getElementById('observacoes');
+
+    function hojeISO() {
+      const hoje = new Date();
+      const offset = hoje.getTimezoneOffset();
+      const local = new Date(hoje.getTime() - offset * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function chaveAtual() {
+      return `presenca_obr_${salaSelect.value}_${dataInput.value}`;
+    }
+
+    function carregarOpcoes() {
+      Object.keys(turmas).forEach(sala => {
+        const option = document.createElement('option');
+        option.value = sala;
+        option.textContent = sala;
+        salaSelect.appendChild(option);
+      });
+      dataInput.value = hojeISO();
+      carregarSala();
+    }
+
+    function obterDadosSalvos() {
+      const dados = localStorage.getItem(chaveAtual());
+      return dados ? JSON.parse(dados) : { status: {}, obs: '' };
+    }
+
+    function salvarDadosLocal() {
+      const status = {};
+      document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+        status[input.name] = input.value;
+      });
+      localStorage.setItem(chaveAtual(), JSON.stringify({ status, obs: observacoes.value }));
+      atualizarResumo();
+    }
+
+    function carregarSala() {
+      const sala = salaSelect.value;
+      const alunos = turmas[sala];
+      const salvos = obterDadosSalvos();
+      document.getElementById('tituloSala').textContent = `🏫 ${sala} - ${formatarData(dataInput.value)}`;
+      listaAlunos.innerHTML = '';
+
+      alunos.forEach((nome, index) => {
+        const id = `aluno_${index}`;
+        const valor = salvos.status[id] || '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="numero">${index + 1}</td>
+          <td class="nome">${nome}</td>
+          <td class="status">
+            <div class="radios">
+              <label class="opcao"><input type="radio" name="${id}" value="presente" ${valor === 'presente' ? 'checked' : ''}> ✅ Presente</label>
+              <label class="opcao"><input type="radio" name="${id}" value="ausente" ${valor === 'ausente' ? 'checked' : ''}> ❌ Ausente</label>
+            </div>
+          </td>`;
+        listaAlunos.appendChild(tr);
+      });
+
+      observacoes.value = salvos.obs || '';
+      document.querySelectorAll('input[type="radio"]').forEach(input => input.addEventListener('change', salvarDadosLocal));
+      observacoes.oninput = salvarDadosLocal;
+      atualizarResumo();
+    }
+
+    function marcarTodos(valor) {
+      document.querySelectorAll(`input[value="${valor}"]`).forEach(input => input.checked = true);
+      salvarDadosLocal();
+    }
+
+    function limparMarcacoes() {
+      document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+      observacoes.value = '';
+      localStorage.removeItem(chaveAtual());
+      atualizarResumo();
+    }
+
+    function atualizarResumo() {
+      const total = turmas[salaSelect.value].length;
+      const presentes = document.querySelectorAll('input[value="presente"]:checked').length;
+      const ausentes = document.querySelectorAll('input[value="ausente"]:checked').length;
+      document.getElementById('total').textContent = total;
+      document.getElementById('presentes').textContent = presentes;
+      document.getElementById('ausentes').textContent = ausentes;
+    }
+
+    function formatarData(data) {
+      if (!data) return '';
+      const [ano, mes, dia] = data.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function salvarPDF() {
+      salvarDadosLocal();
+      window.print();
+    }
+
+    salaSelect.addEventListener('change', carregarSala);
+    dataInput.addEventListener('change', carregarSala);
+    carregarOpcoes();
+  </script>
+</body>
+</html>
